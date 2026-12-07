@@ -39,9 +39,9 @@ public class OSDStat {
     @SerializedName("OSDName")
     private String oSDNameParam;
 
-    /** 大小，OSD容量大小 */
+    /** OSD容量大小；服务端使用 uint64，使用 Long 支持大容量值。 */
     @SerializedName("Size")
-    private Integer sizeParam;
+    private Long sizeParam;
 
     /** 状态，OSD当前状态 */
     @SerializedName("Status")
@@ -51,9 +51,9 @@ public class OSDStat {
     @SerializedName("StorageType")
     private String storageTypeParam;
 
-    /** 使用量，已使用容量 */
+    /** OSD已使用容量；服务端使用 uint64，使用 Long 支持大容量值。 */
     @SerializedName("Used")
-    private Integer usedParam;
+    private Long usedParam;
 
 
     public String getDiskType() {
@@ -96,11 +96,11 @@ public class OSDStat {
         this.oSDNameParam = oSDNameParam;
     }
 
-    public Integer getSize() {
+    public Long getSize() {
         return sizeParam;
     }
 
-    public void setSize(Integer sizeParam) {
+    public void setSize(Long sizeParam) {
         this.sizeParam = sizeParam;
     }
 
@@ -120,11 +120,11 @@ public class OSDStat {
         this.storageTypeParam = storageTypeParam;
     }
 
-    public Integer getUsed() {
+    public Long getUsed() {
         return usedParam;
     }
 
-    public void setUsed(Integer usedParam) {
+    public void setUsed(Long usedParam) {
         this.usedParam = usedParam;
     }
 

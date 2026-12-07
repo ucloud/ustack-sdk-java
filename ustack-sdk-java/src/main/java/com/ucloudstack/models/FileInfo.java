@@ -35,9 +35,9 @@ public class FileInfo {
     @SerializedName("Name")
     private String nameParam;
 
-    /** 文件大小，单位：字节 */
+    /** 文件大小，单位：字节；服务端使用 int64，使用 Long 支持大文件。 */
     @SerializedName("Size")
-    private Integer sizeParam;
+    private Long sizeParam;
 
 
     public String getFilePath() {
@@ -72,11 +72,11 @@ public class FileInfo {
         this.nameParam = nameParam;
     }
 
-    public Integer getSize() {
+    public Long getSize() {
         return sizeParam;
     }
 
-    public void setSize(Integer sizeParam) {
+    public void setSize(Long sizeParam) {
         this.sizeParam = sizeParam;
     }
 
