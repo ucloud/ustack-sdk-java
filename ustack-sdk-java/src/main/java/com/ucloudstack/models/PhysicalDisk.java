@@ -55,9 +55,9 @@ public class PhysicalDisk {
     @SerializedName("SerialNumber")
     private String serialNumberParam;
 
-    /** 磁盘大小，单位GiB */
+    /** 磁盘大小；服务端使用 uint64，使用 Long 避免大容量值超出 Integer 范围。 */
     @SerializedName("Size")
-    private Integer sizeParam;
+    private Long sizeParam;
 
     /** WWID（全球唯一磁盘标识符），磁盘全局唯一标识 */
     @SerializedName("WWID")
@@ -136,11 +136,11 @@ public class PhysicalDisk {
         this.serialNumberParam = serialNumberParam;
     }
 
-    public Integer getSize() {
+    public Long getSize() {
         return sizeParam;
     }
 
-    public void setSize(Integer sizeParam) {
+    public void setSize(Long sizeParam) {
         this.sizeParam = sizeParam;
     }
 

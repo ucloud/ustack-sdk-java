@@ -27,13 +27,13 @@ public class PhysicalDiskPartition {
     @SerializedName("Partition")
     private String partitionParam;
 
-    /** 大小，单位GiB */
+    /** 分区大小；服务端使用 uint64，使用 Long 避免大容量值超出 Integer 范围。 */
     @SerializedName("Size")
-    private Integer sizeParam;
+    private Long sizeParam;
 
-    /** 已用大小，单位GiB */
+    /** 分区已用大小；服务端使用 uint64，使用 Long 避免大容量值超出 Integer 范围。 */
     @SerializedName("Used")
-    private Integer usedParam;
+    private Long usedParam;
 
 
     public String getMountpoint() {
@@ -52,19 +52,19 @@ public class PhysicalDiskPartition {
         this.partitionParam = partitionParam;
     }
 
-    public Integer getSize() {
+    public Long getSize() {
         return sizeParam;
     }
 
-    public void setSize(Integer sizeParam) {
+    public void setSize(Long sizeParam) {
         this.sizeParam = sizeParam;
     }
 
-    public Integer getUsed() {
+    public Long getUsed() {
         return usedParam;
     }
 
-    public void setUsed(Integer usedParam) {
+    public void setUsed(Long usedParam) {
         this.usedParam = usedParam;
     }
 
