@@ -28,11 +28,15 @@ public class PhysicalDiskPartitionTest {
                 gson.fromJson("{\"LVMSize\":477711302656}", LogicalVolume.class);
         FileInfo file = gson.fromJson("{\"Size\":477711302656}", FileInfo.class);
         Location location = gson.fromJson("{\"Size\":477711302656}", Location.class);
+        OSMediaInfoV2 media = gson.fromJson("{\"FileSize\":5368709120}", OSMediaInfoV2.class);
+        DBSBackupInfo backup = gson.fromJson("{\"Size\":5368709120}", DBSBackupInfo.class);
 
         assertEquals(Long.valueOf(477711302656L), osd.getSize());
         assertEquals(Long.valueOf(477711302656L), osd.getUsed());
         assertEquals(Long.valueOf(477711302656L), logicalVolume.getLVMSize());
         assertEquals(Long.valueOf(477711302656L), file.getSize());
         assertEquals(Long.valueOf(477711302656L), location.getSize());
+        assertEquals(Long.valueOf(5368709120L), media.getFileSize());
+        assertEquals(Long.valueOf(5368709120L), backup.getSize());
     }
 }

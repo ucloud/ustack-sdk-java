@@ -45,7 +45,7 @@ public class OSMediaInfoV2 {
 
     /** 文件大小(字节) */
     @SerializedName("FileSize")
-    private Integer fileSizeParam;
+    private Long fileSizeParam;
 
     /** 镜像ID */
     @SerializedName("ImageID")
@@ -156,11 +156,11 @@ public class OSMediaInfoV2 {
         this.errorMessageParam = errorMessageParam;
     }
 
-    public Integer getFileSize() {
+    public Long getFileSize() {
         return fileSizeParam;
     }
 
-    public void setFileSize(Integer fileSizeParam) {
+    public void setFileSize(Long fileSizeParam) {
         this.fileSizeParam = fileSizeParam;
     }
 

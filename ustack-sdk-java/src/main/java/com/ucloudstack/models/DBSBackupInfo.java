@@ -89,7 +89,7 @@ public class DBSBackupInfo {
 
     /** 备份大小，备份文件大小 */
     @SerializedName("Size")
-    private Integer sizeParam;
+    private Long sizeParam;
 
     /** 源存储集群，备份源存储集群类型 */
     @SerializedName("SrcDiskSetType")
@@ -268,11 +268,11 @@ public class DBSBackupInfo {
         this.shardCountParam = shardCountParam;
     }
 
-    public Integer getSize() {
+    public Long getSize() {
         return sizeParam;
     }
 
-    public void setSize(Integer sizeParam) {
+    public void setSize(Long sizeParam) {
         this.sizeParam = sizeParam;
     }
 
