@@ -43,9 +43,9 @@ public class Location {
     @SerializedName("SerialNumber")
     private String serialNumberParam;
 
-    /** 磁盘大小，单位GiB */
+    /** 磁盘大小；服务端使用 uint64，使用 Long 支持大容量值。 */
     @SerializedName("Size")
-    private Integer sizeParam;
+    private Long sizeParam;
 
     /** 磁盘插槽号，磁盘所在插槽号 */
     @SerializedName("Slot")
@@ -108,11 +108,11 @@ public class Location {
         this.serialNumberParam = serialNumberParam;
     }
 
-    public Integer getSize() {
+    public Long getSize() {
         return sizeParam;
     }
 
-    public void setSize(Integer sizeParam) {
+    public void setSize(Long sizeParam) {
         this.sizeParam = sizeParam;
     }
 

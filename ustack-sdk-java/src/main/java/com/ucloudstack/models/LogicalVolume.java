@@ -23,9 +23,9 @@ public class LogicalVolume {
     @SerializedName("LVDMPath")
     private String lVDMPathParam;
 
-    /** 逻辑卷大小，逻辑卷容量 */
+    /** 逻辑卷容量；服务端使用 uint64，使用 Long 支持大容量值。 */
     @SerializedName("LVMSize")
-    private Integer lVMSizeParam;
+    private Long lVMSizeParam;
 
     /** 逻辑卷名，逻辑卷名称 */
     @SerializedName("LVName")
@@ -48,11 +48,11 @@ public class LogicalVolume {
         this.lVDMPathParam = lVDMPathParam;
     }
 
-    public Integer getLVMSize() {
+    public Long getLVMSize() {
         return lVMSizeParam;
     }
 
-    public void setLVMSize(Integer lVMSizeParam) {
+    public void setLVMSize(Long lVMSizeParam) {
         this.lVMSizeParam = lVMSizeParam;
     }
 
